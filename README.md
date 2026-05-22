@@ -7,7 +7,7 @@
 <div align="center">
 
 ```
-building things at the intersection of elegant and unhinged.
+building language models that hallucinate less than their creator.
 ```
 
 </div>
@@ -24,13 +24,14 @@ building things at the intersection of elegant and unhinged.
 
 ```
 ishaan verma
-full-stack engineer
-somewhere between npm start
-and git push --force --no-regrets
+llm engineer
+fine-tuning things that probably
+shouldn't exist yet
 
-currently:  compiling
-always:     caffeinated
+currently:  loss → 0 (slowly)
+gpu:        always starving
 sleep:      null
+context:    128k tokens deep
 ```
 
 </td>
@@ -39,11 +40,12 @@ sleep:      null
 **`> ps aux | grep ishaan`**
 
 ```
-→  building systems that don't apologize
-→  shipping before understanding
-→  turning coffee into pull requests
-→  debugs in prod (intentionally)
-→  404: imposter syndrome not found
+→  pre-training, fine-tuning, aligning
+→  RAG pipelines at 3am (no regrets)
+→  prompt engineering: glorified regex
+→  RLHF: teaching models manners
+→  quantizing until it fits in RAM
+→  inference optimization: every ms counts
 ```
 
 </td>
@@ -52,14 +54,31 @@ sleep:      null
 
 ---
 
-**`> stack --list`**
+**`> pip list | grep god-tier`**
 
 <div align="center">
 
-[![](https://skillicons.dev/icons?i=ts,js,python,go,rust&theme=dark)](https://github.com/ishaanv1709)
-[![](https://skillicons.dev/icons?i=react,nextjs,tailwind,threejs,vite&theme=dark)](https://github.com/ishaanv1709)
-[![](https://skillicons.dev/icons?i=nodejs,fastapi,graphql,postgres,redis&theme=dark)](https://github.com/ishaanv1709)
-[![](https://skillicons.dev/icons?i=docker,kubernetes,aws,linux,git&theme=dark)](https://github.com/ishaanv1709)
+<!-- Core -->
+[![](https://skillicons.dev/icons?i=python,pytorch,tensorflow&theme=dark)](https://github.com/ishaanv1709)
+
+<!-- LLM / GenAI ecosystem -->
+![](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
+![](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logoColor=white)
+![](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
+![](https://img.shields.io/badge/Anthropic-0d0d0d?style=flat-square&logoColor=white)
+![](https://img.shields.io/badge/Ollama-0d0d0d?style=flat-square&logoColor=white)
+![](https://img.shields.io/badge/vLLM-6a0dad?style=flat-square&logoColor=white)
+![](https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)
+![](https://img.shields.io/badge/W%26B-FFBE00?style=flat-square&logo=weightsandbiases&logoColor=black)
+
+<!-- ML tooling -->
+![](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
+![](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+
+<!-- Infra -->
+[![](https://skillicons.dev/icons?i=fastapi,docker,aws,linux&theme=dark)](https://github.com/ishaanv1709)
 
 </div>
 
@@ -70,9 +89,9 @@ sleep:      null
 <div align="center">
 
 ```
-make it work  →  make it right  →  make it fast  →  make it ship
-                                                     ^^^^^^^^^^^
-                                                     priority one
+pre-train  →  fine-tune  →  align  →  deploy  →  monitor  →  repeat
+                                                              ^^^^^^^^
+                                                              it never ends
 ```
 
 </div>
@@ -94,5 +113,5 @@ make it work  →  make it right  →  make it fast  →  make it ship
 <br/>
 
 <div align="center">
-<sub><code>ishaanv1709@chaos:~$ █</code></sub>
+<sub><code>ishaanv1709@llm:~$ █</code></sub>
 </div>
