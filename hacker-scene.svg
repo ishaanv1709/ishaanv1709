@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360">
+<defs>
+
+  <!-- dot grid -->
+  <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+    <circle cx="15" cy="15" r="0.7" fill="#ffffff" opacity="0.45"/>
+  </pattern>
+
+  <!-- glow filters -->
+  <filter id="glow-node" x="-200%" y="-200%" width="500%" height="500%">
+    <feGaussianBlur stdDeviation="5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-title" x="-15%" y="-80%" width="130%" height="260%">
+    <feGaussianBlur stdDeviation="10" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-line" x="-20%" y="-200%" width="140%" height="500%">
+    <feGaussianBlur stdDeviation="1.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <style>
+    /* shared keyframes */
+    @keyframes lp { 0%,100%{opacity:.06;} 50%{opacity:.20;} }
+    @keyframes np { 0%,100%{opacity:.40;} 50%{opacity:.88;} }
+    @keyframes hp { 0%,100%{opacity:.60;} 50%{opacity:1.0;} }
+    @keyframes scan { from{transform:translateY(-100%);} to{transform:translateY(12000%);} }
+
+    @keyframes glitch-main {
+      0%,84%,100% { transform:translate(0,0); fill:#eeeeee; }
+      85%          { transform:translate(-4px,1px); fill:#ddf8ff; }
+      87%          { transform:translate(4px,-1px); fill:#eeeeee; }
+      89%          { transform:translate(-2px,0); }
+      91%          { transform:translate(0,0); }
+    }
+    @keyframes glitch-cyan {
+      0%,84%,100% { opacity:0; transform:translate(0,0); }
+      85%          { opacity:.5; transform:translate(5px,0); }
+      87%          { opacity:0; }
+      89%          { opacity:.35; transform:translate(-4px,1px); }
+      91%          { opacity:0; }
+    }
+    @keyframes glitch-pink {
+      0%,83%,100% { opacity:0; transform:translate(0,0); }
+      84%          { opacity:.4; transform:translate(-5px,0); }
+      86%          { opacity:0; }
+      88%          { opacity:.3; transform:translate(3px,-1px); }
+      90%          { opacity:0; }
+    }
+
+    @keyframes corner-blink { 0%,100%{opacity:.55;} 50%{opacity:.20;} }
+    @keyframes hx-flicker   { 0%,100%{opacity:.07;} 50%{opacity:.12;} }
+    @keyframes sub-fade     { 0%,100%{opacity:.30;} 50%{opacity:.50;} }
+    @keyframes cur-blink    { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+    @keyframes hex-cw       { from{transform:rotate(0deg);}   to{transform:rotate(360deg);}  }
+    @keyframes hex-ccw      { from{transform:rotate(0deg);}   to{transform:rotate(-360deg);} }
+
+    .lp  { animation: lp  3s ease-in-out infinite; }
+    .np  { animation: np  4s ease-in-out infinite; }
+    .hp  { animation: hp  2.5s ease-in-out infinite; }
+    .sc  { animation: scan 8s linear infinite; }
+    .gm  { animation: glitch-main 10s ease-in-out infinite; }
+    .gc  { animation: glitch-cyan 10s ease-in-out infinite; }
+    .gp  { animation: glitch-pink 10s ease-in-out infinite; }
+    .cr  { animation: corner-blink 5s ease-in-out infinite; }
+    .hx  { animation: hx-flicker  4s ease-in-out infinite; font-family:monospace; font-size:7px; fill:#2a3a5a; }
+    .sub { animation: sub-fade    6s ease-in-out infinite; }
+    .cur { animation: cur-blink   1s step-end    infinite; }
+    .hcw { animation: hex-cw  28s linear infinite; transform-origin:450px 178px; }
+    .hcc { animation: hex-ccw 20s linear infinite; transform-origin:450px 178px; }
+  </style>
+</defs>
+
+<!-- ── BACKGROUND ───────────────────────────────────────────────────── -->
+<rect width="900" height="360" fill="#060608"/>
+<rect width="900" height="360" fill="url(#dots)" opacity=".08"/>
+
+<!-- subtle edge vignette -->
+<radialGradient id="vgn" cx="50%" cy="50%" r="70%">
+  <stop offset="0%" stop-color="#060608" stop-opacity="0"/>
+  <stop offset="100%" stop-color="#000000" stop-opacity="0.7"/>
+</radialGradient>
+<rect width="900" height="360" fill="url(#vgn)"/>
+
+<!-- ── HEXAGON RINGS (barely visible, rotating) ─────────────────────── -->
+<polygon class="hcw"
+  points="582,178 516,66 384,66 318,178 384,290 516,290"
+  fill="none" stroke="#00f5ff" stroke-width="0.55" opacity=".07"/>
+<polygon class="hcc"
+  points="534,178 492,108 408,108 366,178 408,248 492,248"
+  fill="none" stroke="#ffffff" stroke-width="0.4" opacity=".055"/>
+
+<!-- ── CONSTELLATION LINES ───────────────────────────────────────────── -->
+<g stroke="#6878b0" stroke-width="0.65">
+  <!-- top-left cluster -->
+  <line class="lp" style="animation-duration:4.3s;animation-delay:0.0s"  x1="38"  y1="36"  x2="140" y2="60"/>
+  <line class="lp" style="animation-duration:6.1s;animation-delay:0.8s"  x1="140" y1="60"  x2="255" y2="52"/>
+  <line class="lp" style="animation-duration:5.0s;animation-delay:1.5s"  x1="38"  y1="36"  x2="70"  y2="148"/>
+  <line class="lp" style="animation-duration:3.8s;animation-delay:2.2s"  x1="70"  y1="148" x2="195" y2="130"/>
+  <line class="lp" style="animation-duration:7.2s;animation-delay:0.4s"  x1="140" y1="60"  x2="195" y2="130"/>
+  <line class="lp" style="animation-duration:4.9s;animation-delay:1.9s"  x1="195" y1="130" x2="255" y2="52"/>
+  <!-- top-right cluster -->
+  <line class="lp" style="animation-duration:5.5s;animation-delay:0.6s"  x1="645" y1="46"  x2="742" y2="32"/>
+  <line class="lp" style="animation-duration:3.9s;animation-delay:1.2s"  x1="742" y1="32"  x2="830" y2="50"/>
+  <line class="lp" style="animation-duration:6.7s;animation-delay:0.2s"  x1="830" y1="50"  x2="874" y2="132"/>
+  <line class="lp" style="animation-duration:4.6s;animation-delay:2.8s"  x1="874" y1="132" x2="758" y2="148"/>
+  <line class="lp" style="animation-duration:5.8s;animation-delay:1.0s"  x1="758" y1="148" x2="660" y2="122"/>
+  <line class="lp" style="animation-duration:7.5s;animation-delay:3.5s"  x1="660" y1="122" x2="645" y2="46"/>
+  <line class="lp" style="animation-duration:4.2s;animation-delay:0.9s"  x1="742" y1="32"  x2="758" y2="148"/>
+  <!-- bottom-left cluster -->
+  <line class="lp" style="animation-duration:5.3s;animation-delay:1.7s"  x1="30"  y1="238" x2="112" y2="278"/>
+  <line class="lp" style="animation-duration:6.4s;animation-delay:0.3s"  x1="112" y1="278" x2="218" y2="254"/>
+  <line class="lp" style="animation-duration:3.7s;animation-delay:2.4s"  x1="218" y1="254" x2="165" y2="332"/>
+  <line class="lp" style="animation-duration:8.0s;animation-delay:1.3s"  x1="165" y1="332" x2="65"  y2="330"/>
+  <line class="lp" style="animation-duration:4.8s;animation-delay:3.8s"  x1="65"  y1="330" x2="30"  y2="238"/>
+  <line class="lp" style="animation-duration:6.0s;animation-delay:0.7s"  x1="112" y1="278" x2="65"  y2="330"/>
+  <!-- bottom-right cluster -->
+  <line class="lp" style="animation-duration:5.1s;animation-delay:2.0s"  x1="735" y1="278" x2="830" y2="252"/>
+  <line class="lp" style="animation-duration:4.4s;animation-delay:1.1s"  x1="830" y1="252" x2="876" y2="330"/>
+  <line class="lp" style="animation-duration:7.0s;animation-delay:3.0s"  x1="876" y1="330" x2="772" y2="338"/>
+  <line class="lp" style="animation-duration:5.6s;animation-delay:0.5s"  x1="772" y1="338" x2="655" y2="270"/>
+  <line class="lp" style="animation-duration:3.6s;animation-delay:1.8s"  x1="655" y1="270" x2="735" y2="278"/>
+  <line class="lp" style="animation-duration:6.8s;animation-delay:4.2s"  x1="830" y1="252" x2="772" y2="338"/>
+  <!-- top bridge -->
+  <line class="lp" style="animation-duration:9.0s;animation-delay:2.5s"  x1="255" y1="52"  x2="310" y2="36"/>
+  <line class="lp" style="animation-duration:9.0s;animation-delay:1.0s"  x1="310" y1="36"  x2="590" y2="40"/>
+  <line class="lp" style="animation-duration:9.0s;animation-delay:3.2s"  x1="590" y1="40"  x2="645" y2="46"/>
+  <!-- bottom bridge -->
+  <line class="lp" style="animation-duration:7.8s;animation-delay:2.1s"  x1="165" y1="332" x2="272" y2="352"/>
+  <line class="lp" style="animation-duration:7.8s;animation-delay:0.6s"  x1="272" y1="352" x2="628" y2="352"/>
+  <line class="lp" style="animation-duration:7.8s;animation-delay:1.4s"  x1="628" y1="352" x2="772" y2="338"/>
+  <!-- left vertical -->
+  <line class="lp" style="animation-duration:5.9s;animation-delay:3.1s"  x1="38"  y1="36"  x2="30"  y2="238"/>
+  <line class="lp" style="animation-duration:4.7s;animation-delay:0.8s"  x1="70"  y1="148" x2="30"  y2="238"/>
+  <!-- right vertical -->
+  <line class="lp" style="animation-duration:5.4s;animation-delay:2.6s"  x1="830" y1="50"  x2="830" y2="252"/>
+  <line class="lp" style="animation-duration:4.1s;animation-delay:1.5s"  x1="874" y1="132" x2="830" y2="252"/>
+  <!-- mid crosses -->
+  <line class="lp" style="animation-duration:6.2s;animation-delay:2.9s"  x1="195" y1="130" x2="218" y2="254"/>
+  <line class="lp" style="animation-duration:5.7s;animation-delay:1.6s"  x1="758" y1="148" x2="735" y2="278"/>
+  <line class="lp" style="animation-duration:8.5s;animation-delay:4.5s"  x1="660" y1="122" x2="655" y2="270"/>
+</g>
+
+<!-- ── CONSTELLATION NODES ────────────────────────────────────────────── -->
+<g fill="#8898d0">
+  <!-- top-left -->
+  <circle class="np" style="animation-duration:5.2s;animation-delay:0.0s" cx="38"  cy="36"  r="1.8"/>
+  <circle class="np" style="animation-duration:3.8s;animation-delay:1.3s" cx="140" cy="60"  r="2.2"/>
+  <circle class="np" style="animation-duration:6.5s;animation-delay:0.7s" cx="70"  cy="148" r="1.7"/>
+  <circle class="np" style="animation-duration:4.3s;animation-delay:2.1s" cx="195" cy="130" r="2.0"/>
+  <circle class="np" style="animation-duration:5.9s;animation-delay:1.9s" cx="255" cy="52"  r="1.9"/>
+  <!-- top-right -->
+  <circle class="np" style="animation-duration:7.1s;animation-delay:0.9s" cx="645" cy="46"  r="1.8"/>
+  <circle class="np" style="animation-duration:4.7s;animation-delay:3.0s" cx="742" cy="32"  r="2.3"/>
+  <circle class="np" style="animation-duration:6.0s;animation-delay:1.4s" cx="830" cy="50"  r="1.9"/>
+  <circle class="np" style="animation-duration:5.4s;animation-delay:2.5s" cx="874" cy="132" r="1.7"/>
+  <circle class="np" style="animation-duration:3.6s;animation-delay:0.6s" cx="758" cy="148" r="2.1"/>
+  <circle class="np" style="animation-duration:8.0s;animation-delay:1.2s" cx="660" cy="122" r="1.8"/>
+  <!-- bottom-left -->
+  <circle class="np" style="animation-duration:5.1s;animation-delay:3.8s" cx="30"  cy="238" r="1.7"/>
+  <circle class="np" style="animation-duration:4.8s;animation-delay:0.3s" cx="112" cy="278" r="2.2"/>
+  <circle class="np" style="animation-duration:6.7s;animation-delay:2.7s" cx="218" cy="254" r="1.9"/>
+  <circle class="np" style="animation-duration:5.5s;animation-delay:1.1s" cx="165" cy="332" r="1.8"/>
+  <circle class="np" style="animation-duration:4.2s;animation-delay:4.1s" cx="65"  cy="330" r="2.0"/>
+  <!-- bottom-right -->
+  <circle class="np" style="animation-duration:7.5s;animation-delay:0.5s" cx="735" cy="278" r="2.2"/>
+  <circle class="np" style="animation-duration:5.8s;animation-delay:1.8s" cx="830" cy="252" r="1.9"/>
+  <circle class="np" style="animation-duration:4.5s;animation-delay:2.9s" cx="876" cy="330" r="1.7"/>
+  <circle class="np" style="animation-duration:6.2s;animation-delay:0.8s" cx="772" cy="338" r="1.8"/>
+  <circle class="np" style="animation-duration:5.3s;animation-delay:3.3s" cx="655" cy="270" r="2.0"/>
+  <!-- bridge nodes -->
+  <circle class="np" style="animation-duration:4.0s;animation-delay:1.6s" cx="310" cy="36"  r="1.6"/>
+  <circle class="np" style="animation-duration:6.3s;animation-delay:0.2s" cx="590" cy="40"  r="1.6"/>
+  <circle class="np" style="animation-duration:7.8s;animation-delay:2.3s" cx="272" cy="352" r="1.5"/>
+  <circle class="np" style="animation-duration:5.6s;animation-delay:1.0s" cx="628" cy="352" r="1.5"/>
+</g>
+
+<!-- ── HOT NODES (accent glow) ────────────────────────────────────────── -->
+<g class="hp" filter="url(#glow-node)">
+  <circle cx="140" cy="60"  r="3.2" fill="#00f5ff" style="animation-delay:0.0s"/>
+  <circle cx="742" cy="32"  r="3.2" fill="#00f5ff" style="animation-delay:0.8s"/>
+  <circle cx="112" cy="278" r="3.0" fill="#00f5ff" style="animation-delay:1.6s"/>
+  <circle cx="735" cy="278" r="3.0" fill="#00f5ff" style="animation-delay:2.4s"/>
+</g>
+
+<!-- ── HEX VALUES (barely there) ─────────────────────────────────────── -->
+<g class="hx">
+  <text x="18"  y="352">0x1709</text>
+  <text x="78"  y="352">0xCAFE</text>
+  <text x="162" y="352">0xDEAD</text>
+  <text x="250" y="352">0x00F5</text>
+  <text x="340" y="352">0xBEEF</text>
+  <text x="430" y="352">0xFF42</text>
+  <text x="520" y="352">0xC0DE</text>
+  <text x="620" y="352">0x1337</text>
+  <text x="718" y="352">0xA1B2</text>
+  <text x="808" y="352">0xF00D</text>
+
+  <text x="18"  y="11">SYS::0x060608</text>
+  <text x="148" y="11">CLK::∞</text>
+  <text x="220" y="11">MEM::0xCAFEBABE</text>
+  <text x="385" y="11">ERR::0x00</text>
+  <text x="448" y="11">UID::1709</text>
+  <text x="510" y="11">ENTROPY::MAX</text>
+  <text x="628" y="11">UPTIME::∞</text>
+  <text x="748" y="11">CPU::∞%</text>
+  <text x="808" y="11">SLEEP::null</text>
+</g>
+
+<!-- ── SCANLINE ────────────────────────────────────────────────────────── -->
+<rect class="sc" x="0" y="0" width="900" height="2.5" fill="#00f5ff" opacity=".022"/>
+
+<!-- ── TITLE ──────────────────────────────────────────────────────────── -->
+<!-- ambient bloom -->
+<text x="450" y="194"
+  font-family="'Courier New',Courier,monospace" font-size="54" font-weight="bold"
+  fill="#00f5ff" text-anchor="middle" opacity=".07"
+  filter="url(#glow-title)">ISHAANV1709</text>
+
+<!-- glitch layer cyan -->
+<text class="gc" x="450" y="194"
+  font-family="'Courier New',Courier,monospace" font-size="54" font-weight="bold"
+  fill="#00f5ff" text-anchor="middle" letter-spacing="5"
+  opacity="0">ISHAANV1709</text>
+
+<!-- glitch layer pink -->
+<text class="gp" x="450" y="194"
+  font-family="'Courier New',Courier,monospace" font-size="54" font-weight="bold"
+  fill="#ff00aa" text-anchor="middle" letter-spacing="5"
+  opacity="0">ISHAANV1709</text>
+
+<!-- main -->
+<text class="gm" x="450" y="194"
+  font-family="'Courier New',Courier,monospace" font-size="54" font-weight="bold"
+  fill="#eeeeee" text-anchor="middle" letter-spacing="5">ISHAANV1709</text>
+
+<!-- title underline -->
+<line x1="305" y1="206" x2="595" y2="206" stroke="#ffffff" stroke-width="0.4" opacity=".18"/>
+
+<!-- subtitle -->
+<text class="sub" x="450" y="228"
+  font-family="'Courier New',Courier,monospace" font-size="11"
+  fill="#4a5a7a" text-anchor="middle" letter-spacing="4">full-stack  ·  systems  ·  chaos</text>
+
+<!-- blinking cursor -->
+<text class="cur" x="632" y="228"
+  font-family="monospace" font-size="11" fill="#00f5ff">█</text>
+
+<!-- ── CORNER MARKS ────────────────────────────────────────────────────── -->
+<g class="cr" stroke="#00f5ff" stroke-width="1.3" fill="none">
+  <path d="M 18 18 L 18 42 M 18 18 L 42 18"/>
+  <path d="M 882 18 L 882 42 M 882 18 L 858 18"/>
+  <path d="M 18 342 L 18 318 M 18 342 L 42 342"/>
+  <path d="M 882 342 L 882 318 M 882 342 L 858 342"/>
+</g>
+</svg>
