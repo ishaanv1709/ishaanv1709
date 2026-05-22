@@ -78,7 +78,6 @@ context:    128k tokens deep
 ![](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
 
 <!-- Infra -->
-[![](https://skillicons.dev/icons?i=fastapi,docker,aws,linux&theme=dark)](https://github.com/ishaanv1709)
 
 </div>
 
@@ -98,17 +97,9 @@ pre-train  →  fine-tune  →  align  →  deploy  →  monitor  →  repeat
 
 ---
 
-**`> reach --signal`**
 
-<div align="center">
 
-[![](https://img.shields.io/badge/github-ishaanv1709-eeeeee?style=flat-square&logo=github&logoColor=black&labelColor=eeeeee)](https://github.com/ishaanv1709)
-&nbsp;
-[![](https://img.shields.io/badge/mail-ping_me-00f5ff?style=flat-square&logo=gmail&logoColor=white&labelColor=0a0a0a)](mailto:ishaan007verma@gmail.com)
-&nbsp;
-![](https://komarev.com/ghpvc/?username=ishaanv1709&style=flat-square&color=0a0a0a&label=views)
 
-</div>
 
 <br/>
 
