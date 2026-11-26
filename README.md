@@ -8,6 +8,7 @@
 
 ```
 building language models that hallucinate less than their creator.
+prev Internships @ IISc, John Hopkins, IIIT Delhi, IIT Dhanbad, DRDO, ISRO
 ```
 
 </div>
